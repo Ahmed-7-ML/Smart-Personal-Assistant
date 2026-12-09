@@ -1,5 +1,5 @@
 from langchain_core.tools import tool
-from ...schemas import GrowthInput
+from ..schemas import GrowthInput
 
 @tool(args_schema=GrowthInput)
 def calculate_growth(

@@ -1,5 +1,6 @@
 """CLI Entry Point"""
 import logging
+
 from .config import get_settings
 from .llm import get_llm
 from .prompts import SYSTEM_PROMPT
@@ -13,11 +14,26 @@ def main() -> None:
         get_llm(s), 
         ALL_TOOLS,
         SYSTEM_PROMPT,
-        s.max_iterations
+        s.max_iterations,
+        s.max_history_messages
     )
-    print("Smart Personal Assistant (type 'exit' to quit)")
-    while (q := input("You: ").strip().lower()) not in {"exit", "quit"}:
-        print("Assistant:", agent.run(q))
+    print("Smart Personal Assistant (type 'exit' to quit, 'reset' to clear memory)")
+    while True:
+        try:
+            query = input("You: ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print()
+            break
+        if not query:
+            continue
+        if query.lower() in {"exit", "quit"}:
+            break
+        if query.lower() == "reset":
+            agent.reset()
+            print("Memory cleared.")
+            continue
+        print("Assistant:", agent.run(query))
+
 
 if __name__ == "__main__":
     main()

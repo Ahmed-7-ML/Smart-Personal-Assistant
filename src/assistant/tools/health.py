@@ -1,7 +1,7 @@
 """Caclulate the BMI Index and Compare the Weight Category"""
 
 from langchain_core.tools import tool
-from ...schemas import BMIInput
+from ..schemas import BMIInput
 
 @tool(args_schema=BMIInput)
 def calculate_bmi(weight: float, height: float) -> str:
