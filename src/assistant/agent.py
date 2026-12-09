@@ -197,7 +197,7 @@ class ToolCallingAgent:
         """Clear conversation memory."""
         self.history = []
 
-    def _save_history(self, messages: list[BaseMessage], c) -> None:
+    def _save_history(self, messages: list[BaseMessage]) -> None:
         # Exclude the system message.
         history = messages[1:]
 

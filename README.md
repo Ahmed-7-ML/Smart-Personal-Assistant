@@ -1,4 +1,3 @@
-
 # Smart Personal Assistant
 
 Tool-calling AI agent (Groq `openai/gpt-oss-20b` or local Ollama) with a FastAPI backend
